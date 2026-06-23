@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGCA India | Aggarwal Gugnani & Co. — Chartered Accountants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0B1020;
+    --secondary: #1E3A8A;
+    --accent: #4F46E5;
+    --highlight: #00D4FF;
+    --bg: #F8FAFC;
+    --text: #0F172A;
+    --glass: rgba(255,255,255,0.05);
+    --glass-border: rgba(255,255,255,0.1);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--primary);
+    color: #e2e8f0;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--highlight);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 10000;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: screen;
+  }
+  #cursor-glow {
+    width: 60px; height: 60px;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.4s, height 0.4s;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(11,16,32,0.95), transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--highlight));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 900; font-size: 16px; color: white;
+    letter-spacing: -1px;
+  }
+  .logo-text { font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 18px; color: white; }
+  .logo-sub { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(0,212,255,0.7); letter-spacing: 2px; display: block; }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.3s; letter-spacing: 0.3px; }
+  .nav-links a:hover { color: var(--highlight); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--accent), #6366f1);
+    color: white; border: none; padding: 10px 24px;
+    border-radius: 8px; font-size: 14px; font-weight: 600;
+    cursor: none; transition: all 0.3s; letter-spacing: 0.3px;
+    box-shadow: 0 0 20px rgba(79,70,229,0.4);
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 0 30px rgba(79,70,229,0.6); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 20% 50%, rgba(30,58,138,0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(79,70,229,0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(0,212,255,0.1) 0%, transparent 40%),
+                var(--primary);
+  }
+
+  /* SVG NETWORK CANVAS */
+  #network-canvas {
+    position: absolute; inset: 0; z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 3;
+    text-align: center; max-width: 900px; padding: 0 40px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 4px;
+    color: var(--highlight); text-transform: uppercase;
+    margin-bottom: 24px; opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-headline {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -3px; color: white;
+    margin-bottom: 24px; opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-headline .accent-word {
+    background: linear-gradient(135deg, var(--accent), var(--highlight));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    color: rgba(255,255,255,0.6); line-height: 1.7;
+    max-width: 600px; margin: 0 auto 48px;
+    font-weight: 400; opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #6366f1);
+    color: white; border: none; padding: 16px 36px;
+    border-radius: 10px; font-size: 15px; font-weight: 600;
+    cursor: none; transition: all 0.3s; letter-spacing: 0.3px;
+    box-shadow: 0 8px 32px rgba(79,70,229,0.4);
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(79,70,229,0.6); }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.05);
+    color: white; border: 1px solid rgba(255,255,255,0.15);
+    padding: 16px 36px; border-radius: 10px;
+    font-size: 15px; font-weight: 600; cursor: none;
+    transition: all 0.3s; backdrop-filter: blur(10px);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: rgba(0,212,255,0.4); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute; bottom: 60px; left: 0; right: 0;
+    display: flex; justify-content: center; gap: 60px;
+    opacity: 0; animation: fadeUp 0.8s 1.1s forwards;
+    z-index: 3;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 32px; font-weight: 900; color: white;
+    background: linear-gradient(135deg, white, var(--highlight));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 2px; margin-top: 4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* SECTION STYLES */
+  section { padding: 120px 60px; }
+  .section-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 4px; color: var(--highlight);
+    text-transform: uppercase; margin-bottom: 16px; display: block;
+  }
+  .section-title {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900; letter-spacing: -2px; color: white;
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .section-sub { font-size: 17px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 540px; }
+
+  /* ABOUT */
+  #about { background: linear-gradient(180deg, var(--primary) 0%, #0d1628 100%); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .founder-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px; padding: 48px;
+    position: relative; overflow: hidden;
+    backdrop-filter: blur(20px);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .founder-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(79,70,229,0.1), transparent 60%);
+  }
+  .founder-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-4px); }
+  .founder-avatar {
+    width: 80px; height: 80px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--accent), var(--highlight));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Inter Tight', sans-serif; font-weight: 900;
+    font-size: 28px; color: white; margin-bottom: 24px;
+  }
+  .founder-name { font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 800; color: white; margin-bottom: 8px; }
+  .founder-title { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--highlight); letter-spacing: 2px; margin-bottom: 20px; }
+  .founder-desc { color: rgba(255,255,255,0.6); line-height: 1.7; font-size: 15px; }
+  .qual-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .qual-tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    background: rgba(79,70,229,0.2); border: 1px solid rgba(79,70,229,0.4);
+    color: #a5b4fc; padding: 6px 14px; border-radius: 6px; letter-spacing: 1px;
+  }
+
+  /* SERVICES */
+  #services { background: #0d1628; }
+  .services-header { max-width: 1200px; margin: 0 auto 60px; }
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px; padding: 36px 28px;
+    transition: all 0.4s; cursor: none; position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(0,212,255,0.05));
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .service-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .service-card:hover::after { opacity: 1; }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(79,70,229,0.3), rgba(0,212,255,0.15));
+    border: 1px solid rgba(79,70,229,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 20px; position: relative; z-index: 1;
+  }
+  .service-title { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 17px; color: white; margin-bottom: 10px; position: relative; z-index: 1; }
+  .service-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.6; position: relative; z-index: 1; }
+
+  /* WHY CHOOSE US */
+  #why { background: linear-gradient(180deg, #0d1628 0%, var(--primary) 100%); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .why-items { display: flex; flex-direction: column; gap: 28px; }
+  .why-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 28px; border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    transition: all 0.3s;
+  }
+  .why-item:hover { border-color: rgba(0,212,255,0.2); background: rgba(255,255,255,0.04); }
+  .why-icon { font-size: 28px; flex-shrink: 0; }
+  .why-content h4 { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 17px; color: white; margin-bottom: 6px; }
+  .why-content p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+  .metrics-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .metric-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 32px 24px;
+    text-align: center; transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .metric-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--highlight));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .metric-card:hover::before { opacity: 1; }
+  .metric-card:hover { transform: translateY(-4px); border-color: rgba(79,70,229,0.3); }
+  .metric-num {
+    font-family: 'Inter Tight', sans-serif; font-size: 42px; font-weight: 900;
+    background: linear-gradient(135deg, white, var(--highlight));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1;
+  }
+  .metric-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 2px; margin-top: 8px; }
+
+  /* INDUSTRIES */
+  #industries { background: var(--primary); }
+  .industries-grid { display: flex; flex-wrap: wrap; gap: 12px; max-width: 1200px; margin: 48px auto 0; }
+  .industry-pill {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50px; padding: 14px 24px;
+    font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.7);
+    transition: all 0.3s; cursor: none;
+  }
+  .industry-pill:hover { background: rgba(79,70,229,0.15); border-color: rgba(79,70,229,0.4); color: white; transform: translateY(-2px); }
+  .industry-pill span:first-child { font-size: 18px; }
+
+  /* PROCESS */
+  #process { background: #0d1628; }
+  .process-timeline { max-width: 900px; margin: 60px auto 0; position: relative; }
+  .process-timeline::before {
+    content: ''; position: absolute; left: 32px; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(180deg, var(--accent), var(--highlight), transparent);
+  }
+  .process-step { display: flex; gap: 40px; margin-bottom: 48px; align-items: flex-start; }
+  .step-node {
+    width: 64px; height: 64px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), #6366f1);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 20px; color: white;
+    box-shadow: 0 0 30px rgba(79,70,229,0.5); position: relative; z-index: 1;
+  }
+  .step-content { padding-top: 12px; }
+  .step-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--highlight); letter-spacing: 2px; margin-bottom: 8px; }
+  .step-title { font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 800; color: white; margin-bottom: 10px; }
+  .step-desc { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--primary); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 60px auto 0; }
+  .testimonial-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px; padding: 36px;
+    transition: all 0.3s; position: relative;
+  }
+  .testimonial-card:hover { border-color: rgba(0,212,255,0.2); transform: translateY(-4px); }
+  .stars { color: #fbbf24; font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+  .testimonial-text { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; color: white;
+  }
+  .author-name { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 15px; color: white; }
+  .author-role { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+  /* LOCATIONS */
+  #locations { background: #0d1628; }
+  .locations-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; max-width: 1200px; margin: 60px auto 0; }
+  .location-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px; padding: 32px 20px;
+    text-align: center; transition: all 0.3s; cursor: none;
+  }
+  .location-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-4px); background: rgba(0,212,255,0.05); }
+  .location-dot {
+    width: 48px; height: 48px; border-radius: 14px; margin: 0 auto 16px;
+    background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(79,70,229,0.2));
+    border: 1px solid rgba(0,212,255,0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .location-name { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 16px; color: white; }
+
+  /* CONTACT */
+  #contact { background: var(--primary); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1200px; margin: 0 auto; align-items: start; }
+  .contact-info { }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 28px; padding: 24px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; transition: all 0.3s;
+  }
+  .contact-detail:hover { border-color: rgba(0,212,255,0.2); }
+  .contact-icon { font-size: 22px; flex-shrink: 0; }
+  .contact-key { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--highlight); letter-spacing: 2px; margin-bottom: 4px; }
+  .contact-val { font-size: 15px; color: rgba(255,255,255,0.8); font-weight: 500; }
+  .contact-val a { color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; }
+  .contact-val a:hover { color: var(--highlight); }
+
+  .contact-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px; padding: 48px;
+  }
+  .form-group { margin-bottom: 24px; }
+  .form-label { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 14px 18px;
+    color: white; font-size: 15px; font-family: 'Inter', sans-serif;
+    outline: none; transition: all 0.3s; resize: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,70,229,0.15);
+  }
+  .form-select option { background: #0d1628; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .btn-submit {
+    width: 100%; background: linear-gradient(135deg, var(--accent), #6366f1);
+    color: white; border: none; padding: 16px;
+    border-radius: 12px; font-size: 16px; font-weight: 600;
+    cursor: none; transition: all 0.3s;
+    box-shadow: 0 8px 32px rgba(79,70,229,0.4);
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(79,70,229,0.6); }
+
+  /* FOOTER */
+  footer {
+    background: #060b18; padding: 60px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; max-width: 1200px; margin: 0 auto 40px; }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.7; margin-top: 16px; max-width: 280px; }
+  .footer-col h5 { font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 14px; color: white; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+  .footer-col ul a:hover { color: rgba(255,255,255,0.8); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.3); }
+  .footer-badge {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    background: rgba(79,70,229,0.2); border: 1px solid rgba(79,70,229,0.3);
+    color: #a5b4fc; padding: 6px 14px; border-radius: 6px; letter-spacing: 1px;
+  }
+
+  /* GRADIENT DIVIDER */
+  .gradient-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--highlight), transparent);
+    opacity: 0.4;
+  }
+
+  /* MESH GRADIENT BG */
+  .mesh-bg {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .mesh-blob {
+    position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.12;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--primary); }
+  ::-webkit-scrollbar-thumb { background: rgba(79,70,229,0.5); border-radius: 3px; }
+
+  /* COUNTER */
+  .count-up { display: inline-block; }
+
+  /* GLASSMORPHISM BADGE */
+  .glass-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50px; padding: 8px 16px; margin-bottom: 32px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+    color: rgba(255,255,255,0.7); backdrop-filter: blur(10px);
+    opacity: 0; animation: fadeUp 0.8s 0.1s forwards;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.4); } 50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); } }
+
+  /* HOVER GLOW EFFECT */
+  .magnetic { transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .about-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .locations-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .hero-stats { gap: 30px; bottom: 30px; }
+    .metrics-visual { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-glow"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">AG</div>
+    <div>
+      <div class="logo-text">AGCA India</div>
+      <span class="logo-sub">CHARTERED ACCOUNTANTS</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta magnetic" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Consultation</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="network-canvas"></canvas>
+  
+  <div class="hero-content">
+    <div class="glass-badge">
+      <span class="badge-dot"></span>
+      Trusted by 500+ businesses across India
+    </div>
+    <div class="hero-eyebrow">Aggarwal Gugnani & Co. — Est. New Delhi</div>
+    <h1 class="hero-headline">
+      Chartered Accounting<br>for <span class="accent-word">Modern Businesses.</span>
+    </h1>
+    <p class="hero-sub">Helping startups, professionals and enterprises stay compliant, optimize taxes and grow confidently — with expert CA guidance rooted in trust.</p>
+    <div class="hero-actions">
+      <button class="btn-primary magnetic" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Consultation</button>
+      <button class="btn-secondary magnetic" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num"><span class="count-up" data-target="500">0</span>+</div>
+      <div class="stat-label">Clients Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="count-up" data-target="5">0</span></div>
+      <div class="stat-label">Cities Presence</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="count-up" data-target="12">0</span>+</div>
+      <div class="stat-label">Services Offered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="count-up" data-target="98">0</span>%</div>
+      <div class="stat-label">Client Retention</div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <span class="section-eyebrow">About the Firm</span>
+      <h2 class="section-title">Where Precision Meets <span style="background:linear-gradient(135deg,var(--accent),var(--highlight));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Strategic Vision</span></h2>
+      <p class="section-sub" style="margin-bottom:32px;">Aggarwal Gugnani & Co. is a full-service Chartered Accountancy firm delivering institutional-grade financial advisory to startups, SMEs, and corporates across India. We combine deep regulatory expertise with a modern, client-centric approach.</p>
+      <p style="font-size:15px;color:rgba(255,255,255,0.45);line-height:1.7;">From tax compliance to complex business structuring, our team brings clarity to the numbers that drive your business forward. With offices in five cities, we serve clients nationally with the precision and discretion that modern business demands.</p>
+    </div>
+    <div class="founder-card reveal reveal-delay-2">
+      <div style="position:relative;z-index:1;">
+        <div class="founder-avatar">GM</div>
+        <div class="founder-name">CA Gopal Maheshwari</div>
+        <div class="founder-title">Founder & Managing Partner</div>
+        <div class="founder-desc">A qualified Chartered Accountant with deep expertise in taxation, audit, corporate compliance, and business advisory. CA Gopal Maheshwari brings a rare combination of technical mastery and strategic business thinking to every client engagement.</div>
+        <div class="qual-tags">
+          <span class="qual-tag">ACA</span>
+          <span class="qual-tag">M.Com</span>
+          <span class="qual-tag">DISA (ICAI)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <span class="section-eyebrow reveal">Our Practice Areas</span>
+    <h2 class="section-title reveal reveal-delay-1">Comprehensive Financial<br>Services for Every Stage</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal magnetic"><div class="service-icon">📊</div><div class="service-title">Income Tax Return Filing</div><div class="service-desc">Accurate, on-time ITR filing for individuals, firms, LLPs and companies with maximum deductions claimed.</div></div>
+    <div class="service-card reveal reveal-delay-1 magnetic"><div class="service-icon">🧮</div><div class="service-title">Tax Planning & Advisory</div><div class="service-desc">Strategic tax structuring to legally minimize liabilities and optimize cash flows for sustainable growth.</div></div>
+    <div class="service-card reveal reveal-delay-2 magnetic"><div class="service-icon">🏛️</div><div class="service-title">GST Registration & Compliance</div><div class="service-desc">End-to-end GST management — registration, monthly returns, reconciliation and assessments.</div></div>
+    <div class="service-card reveal reveal-delay-3 magnetic"><div class="service-icon">🔍</div><div class="service-title">Audit & Assurance</div><div class="service-desc">Statutory, internal and tax audits conducted with independence, diligence and professional skepticism.</div></div>
+    <div class="service-card reveal magnetic"><div class="service-icon">🏢</div><div class="service-title">Company Incorporation</div><div class="service-desc">Seamless registration of Private Limited, OPC, LLP and other structures with end-to-end MCA compliance.</div></div>
+    <div class="service-card reveal reveal-delay-1 magnetic"><div class="service-icon">🚀</div><div class="service-title">Startup Registration</div><div class="service-desc">DPIIT recognition, startup India benefits, angel tax exemptions and investor-ready documentation.</div></div>
+    <div class="service-card reveal reveal-delay-2 magnetic"><div class="service-icon">📋</div><div class="service-title">ROC Compliance</div><div class="service-desc">Annual filings, board minutes, resolutions and all statutory records maintained in perfect order.</div></div>
+    <div class="service-card reveal reveal-delay-3 magnetic"><div class="service-icon">📒</div><div class="service-title">Accounting & Bookkeeping</div><div class="service-desc">Real-time, cloud-based books of accounts with MIS reporting that gives you visibility into performance.</div></div>
+    <div class="service-card reveal magnetic"><div class="service-icon">💼</div><div class="service-title">Financial Consulting</div><div class="service-desc">Fundraising preparation, financial modeling, valuation advisory and investor due diligence support.</div></div>
+    <div class="service-card reveal reveal-delay-1 magnetic"><div class="service-icon">🎯</div><div class="service-title">Business Advisory</div><div class="service-desc">Strategic guidance on business structures, mergers, expansion and operational efficiency improvements.</div></div>
+    <div class="service-card reveal reveal-delay-2 magnetic"><div class="service-icon">🏦</div><div class="service-title">Corporate Taxation</div><div class="service-desc">Transfer pricing, advance rulings, CIT(A) and ITAT representations for complex corporate tax matters.</div></div>
+    <div class="service-card reveal reveal-delay-3 magnetic"><div class="service-icon">👥</div><div class="service-title">Payroll Services</div><div class="service-desc">Complete payroll processing, PF, ESI, PT, TDS on salary and Form 16 issuance for your workforce.</div></div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="why-grid">
+    <div class="metrics-visual reveal">
+      <div class="metric-card">
+        <div class="metric-num"><span class="count-up" data-target="500">0</span>+</div>
+        <div class="metric-label">Clients Served</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num"><span class="count-up" data-target="5">0</span></div>
+        <div class="metric-label">City Offices</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num"><span class="count-up" data-target="98">0</span>%</div>
+        <div class="metric-label">Retention Rate</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num"><span class="count-up" data-target="100">0</span>Cr+</div>
+        <div class="metric-label">Tax Savings Delivered</div>
+      </div>
+    </div>
+    <div>
+      <span class="section-eyebrow reveal">Why AGCA India</span>
+      <h2 class="section-title reveal reveal-delay-1">The Firm That Works <span style="background:linear-gradient(135deg,var(--accent),var(--highlight));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Like a Partner</span></h2>
+      <div class="why-items">
+        <div class="why-item reveal reveal-delay-1">
+          <div class="why-icon">⚡</div>
+          <div class="why-content"><h4>Response in 24 Hours</h4><p>Every client query receives a substantive response within 24 hours — no more waiting days for your CA to get back to you.</p></div>
+        </div>
+        <div class="why-item reveal reveal-delay-2">
+          <div class="why-icon">🔒</div>
+          <div class="why-content"><h4>Complete Confidentiality</h4><p>Your financial information is held with the highest standards of professional secrecy and data protection.</p></div>
+        </div>
+        <div class="why-item reveal reveal-delay-3">
+          <div class="why-icon">🗺️</div>
+          <div class="why-content"><h4>Pan-India Presence</h4><p>With offices in Delhi, Saharanpur, Dehradun, Bengaluru and Chandigarh, we provide local expertise at national scale.</p></div>
+        </div>
+        <div class="why-item reveal reveal-delay-4">
+          <div class="why-icon">📱</div>
+          <div class="why-content"><h4>Technology-First Approach</h4><p>Cloud accounting, digital document management and real-time dashboards give you visibility into your finances anytime.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- INDUSTRIES -->
+<section id="industries" style="background:#0d1628;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <span class="section-eyebrow reveal">Industries We Serve</span>
+    <h2 class="section-title reveal reveal-delay-1">Across Every Sector<br>That Drives India's Economy</h2>
+    <div class="industries-grid reveal reveal-delay-2">
+      <div class="industry-pill"><span>💻</span> Technology & SaaS</div>
+      <div class="industry-pill"><span>🏭</span> Manufacturing</div>
+      <div class="industry-pill"><span>🛒</span> E-Commerce & Retail</div>
+      <div class="industry-pill"><span>🏗️</span> Real Estate & Construction</div>
+      <div class="industry-pill"><span>⚕️</span> Healthcare & Pharma</div>
+      <div class="industry-pill"><span>🎓</span> Education & EdTech</div>
+      <div class="industry-pill"><span>🍽️</span> Food & Hospitality</div>
+      <div class="industry-pill"><span>🚛</span> Logistics & Supply Chain</div>
+      <div class="industry-pill"><span>💰</span> BFSI & Fintech</div>
+      <div class="industry-pill"><span>🌱</span> Startups & Ventures</div>
+      <div class="industry-pill"><span>🎨</span> Creative & Media</div>
+      <div class="industry-pill"><span>⚖️</span> Professional Services</div>
+      <div class="industry-pill"><span>🔧</span> Engineering & Infrastructure</div>
+      <div class="industry-pill"><span>🌾</span> Agriculture & Agritech</div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div style="max-width:1200px;margin:0 auto;text-align:center;margin-bottom:20px;">
+    <span class="section-eyebrow reveal">How We Work</span>
+    <h2 class="section-title reveal reveal-delay-1">A Process Designed<br>for Clarity & Results</h2>
+  </div>
+  <div class="process-timeline">
+    <div class="process-step reveal">
+      <div class="step-node">01</div>
+      <div class="step-content">
+        <div class="step-num">STEP 01</div>
+        <div class="step-title">Free Discovery Call</div>
+        <div class="step-desc">We begin with a 30-minute consultation to understand your business, goals and current financial situation. No jargon, no pressure — just clarity.</div>
+      </div>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-node">02</div>
+      <div class="step-content">
+        <div class="step-num">STEP 02</div>
+        <div class="step-title">Financial Health Assessment</div>
+        <div class="step-desc">Our team conducts a thorough review of your existing compliance status, tax position and financial records to identify gaps and opportunities.</div>
+      </div>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-node">03</div>
+      <div class="step-content">
+        <div class="step-num">STEP 03</div>
+        <div class="step-title">Custom Engagement Plan</div>
+        <div class="step-desc">We propose a tailored service package with transparent pricing, clear timelines and defined deliverables — so you know exactly what to expect.</div>
+      </div>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-node">04</div>
+      <div class="step-content">
+        <div class="step-num">STEP 04</div>
+        <div class="step-title">Execution & Compliance</div>
+        <div class="step-desc">Our team handles all filings, audits, registrations and advisory work with precision — keeping you updated at every milestone.</div>
+      </div>
+    </div>
+    <div class="process-step reveal reveal-delay-4">
+      <div class="step-node">05</div>
+      <div class="step-content">
+        <div class="step-num">STEP 05</div>
+        <div class="step-title">Ongoing Partnership</div>
+        <div class="step-desc">We don't disappear after filing. As your business evolves, so does our advisory — proactive alerts, annual reviews and strategic planning year-round.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div style="text-align:center;margin-bottom:0;max-width:1200px;margin:0 auto;">
+    <span class="section-eyebrow reveal">Client Stories</span>
+    <h2 class="section-title reveal reveal-delay-1">What Our Clients<br>Say About Working With Us</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"AGCA India helped us structure our startup in a way that saved over ₹8 lakhs in taxes in the very first year. CA Gopal's clarity on DPIIT registration and angel tax was exceptional."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">RK</div>
+        <div><div class="author-name">Rohit Kapoor</div><div class="author-role">Founder, TechFlow Solutions · Delhi</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"As an e-commerce business, GST compliance used to be a nightmare. AGCA India completely took it off our plate. We haven't missed a single filing in two years."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">PM</div>
+        <div><div class="author-name">Priya Mehta</div><div class="author-role">Director, CraftKart India · Bengaluru</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"Their response time is incredible. I get answers to complex tax questions within hours, not days. The team truly feels like an in-house finance department for our business."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">AS</div>
+        <div><div class="author-name">Arjun Singh</div><div class="author-role">CEO, Himalayan Logistics · Dehradun</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- LOCATIONS -->
+<section id="locations" style="background:#0d1628;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;">
+      <span class="section-eyebrow reveal">Our Offices</span>
+      <h2 class="section-title reveal reveal-delay-1">Serving Clients Across<br>Five Major Cities</h2>
+    </div>
+    <div class="locations-grid">
+      <div class="location-card reveal">
+        <div class="location-dot">🏛️</div>
+        <div class="location-name">New Delhi</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:6px;font-family:'IBM Plex Mono',monospace;">Head Office</div>
+      </div>
+      <div class="location-card reveal reveal-delay-1">
+        <div class="location-dot">🌿</div>
+        <div class="location-name">Saharanpur</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:6px;font-family:'IBM Plex Mono',monospace;">Uttar Pradesh</div>
+      </div>
+      <div class="location-card reveal reveal-delay-2">
+        <div class="location-dot">🏔️</div>
+        <div class="location-name">Dehradun</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:6px;font-family:'IBM Plex Mono',monospace;">Uttarakhand</div>
+      </div>
+      <div class="location-card reveal reveal-delay-3">
+        <div class="location-dot">🌺</div>
+        <div class="location-name">Bengaluru</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:6px;font-family:'IBM Plex Mono',monospace;">Karnataka</div>
+      </div>
+      <div class="location-card reveal reveal-delay-4">
+        <div class="location-dot">🌾</div>
+        <div class="location-name">Chandigarh</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:6px;font-family:'IBM Plex Mono',monospace;">Punjab/Haryana</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-line"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <span class="section-eyebrow reveal">Get In Touch</span>
+      <h2 class="section-title reveal reveal-delay-1">Let's Build Your Financial Future Together</h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin-bottom:40px;">Schedule a free consultation with CA Gopal Maheshwari and discover how AGCA India can simplify your compliance, reduce your tax burden and support your growth.</p>
+      <div class="contact-detail reveal reveal-delay-2">
+        <div class="contact-icon">👤</div>
+        <div><div class="contact-key">Managing Partner</div><div class="contact-val">CA Gopal Maheshwari (ACA, M.Com, DISA)</div></div>
+      </div>
+      <div class="contact-detail reveal reveal-delay-2">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-key">Phone</div>
+          <div class="contact-val"><a href="tel:+919193939931">+91 91939 39931</a> &nbsp;·&nbsp; <a href="tel:+919760904675">+91 97609 04675</a></div>
+        </div>
+      </div>
+      <div class="contact-detail reveal reveal-delay-3">
+        <div class="contact-icon">✉️</div>
+        <div><div class="contact-key">Email</div><div class="contact-val"><a href="mailto:wearyourdigital.ca@gmail.com">wearyourdigital.ca@gmail.com</a></div></div>
+      </div>
+      <div class="contact-detail reveal reveal-delay-4">
+        <div class="contact-icon">📍</div>
+        <div><div class="contact-key">Locations</div><div class="contact-val">New Delhi · Saharanpur · Dehradun · Bengaluru · Chandigarh</div></div>
+      </div>
+    </div>
+    <div class="contact-form reveal reveal-delay-2">
+      <h3 style="font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:800;color:white;margin-bottom:8px;">Book a Free Consultation</h3>
+      <p style="font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:32px;">We'll respond within 24 hours.</p>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" placeholder="Rahul"></div>
+        <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" placeholder="Sharma"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="rahul@company.com"></div>
+      <div class="form-group"><label class="form-label">Phone Number</label><input class="form-input" type="tel" placeholder="+91 98765 43210"></div>
+      <div class="form-group">
+        <label class="form-label">Service Required</label>
+        <select class="form-select">
+          <option value="">Select a service...</option>
+          <option>Income Tax Return Filing</option>
+          <option>Tax Planning & Advisory</option>
+          <option>GST Registration & Compliance</option>
+          <option>Audit & Assurance</option>
+          <option>Company Incorporation</option>
+          <option>Startup Registration</option>
+          <option>ROC Compliance</option>
+          <option>Accounting & Bookkeeping</option>
+          <option>Financial Consulting</option>
+          <option>Business Advisory</option>
+          <option>Corporate Taxation</option>
+          <option>Payroll Services</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Tell Us About Your Needs</label><textarea class="form-textarea" rows="4" placeholder="Briefly describe your business and what you're looking for..."></textarea></div>
+      <button class="btn-submit magnetic" onclick="handleSubmit()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+        <div class="logo-mark">AG</div>
+        <div>
+          <div class="logo-text">AGCA India</div>
+          <span class="logo-sub">CHARTERED ACCOUNTANTS</span>
+        </div>
+      </div>
+      <p>Aggarwal Gugnani & Co. — Chartered Accountants delivering precision, compliance and growth advisory across India since our founding.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Income Tax Filing</a></li>
+        <li><a href="#">GST Compliance</a></li>
+        <li><a href="#">Audit & Assurance</a></li>
+        <li><a href="#">Company Formation</a></li>
+        <li><a href="#">Tax Planning</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#why">Why AGCA</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#locations">Offices</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+919193939931">+91 91939 39931</a></li>
+        <li><a href="tel:+919760904675">+91 97609 04675</a></li>
+        <li><a href="mailto:wearyourdigital.ca@gmail.com">Email Us</a></li>
+        <li><a href="#">New Delhi HQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Aggarwal Gugnani & Co. (AGCA India). All rights reserved. Regulated by ICAI.</p>
+    <span class="footer-badge">ICAI Registered Firm</span>
+  </div>
+</footer>
+
+<script>
+// === CURSOR ===
+const cursor = document.getElementById('cursor');
+const cursorGlow = document.getElementById('cursor-glow');
+let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+
+function animateCursor() {
+  glowX += (mouseX - glowX) * 0.08;
+  glowY += (mouseY - glowY) * 0.08;
+  cursorGlow.style.left = glowX + 'px';
+  cursorGlow.style.top = glowY + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('button, a, .service-card, .magnetic').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    cursorGlow.style.width = '100px'; cursorGlow.style.height = '100px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px'; cursor.style.height = '12px';
+    cursorGlow.style.width = '60px'; cursorGlow.style.height = '60px';
+  });
+});
+
+// === HERO NETWORK CANVAS ===
+const canvas = document.getElementById('network-canvas');
+const ctx = canvas.getContext('2d');
+let nodes = [], mouse = {x: 0, y: 0}, frame = 0;
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+document.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+// Create nodes
+for (let i = 0; i < 60; i++) {
+  nodes.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 2.5 + 0.5,
+    opacity: Math.random() * 0.6 + 0.2
+  });
+}
+
+function drawNetwork() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  frame++;
+
+  // Mouse influence node
+  const mx = mouse.x, my = mouse.y;
+
+  for (let i = 0; i < nodes.length; i++) {
+    const n = nodes[i];
+
+    // Mouse attraction
+    const dx = mx - n.x, dy = my - n.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist < 200) {
+      n.vx += dx * 0.00008;
+      n.vy += dy * 0.00008;
+    }
+
+    n.x += n.vx; n.y += n.vy;
+    n.vx *= 0.99; n.vy *= 0.99;
+
+    if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+    if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+    // Draw node
+    const pulse = Math.sin(frame * 0.02 + i) * 0.3 + 0.7;
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0, 212, 255, ${n.opacity * pulse})`;
+    ctx.fill();
+
+    // Draw connections
+    for (let j = i + 1; j < nodes.length; j++) {
+      const n2 = nodes[j];
+      const ddx = n.x - n2.x, ddy = n.y - n2.y;
+      const d = Math.sqrt(ddx*ddx + ddy*ddy);
+      if (d < 160) {
+        const alpha = (1 - d/160) * 0.3;
+        const grad = ctx.createLinearGradient(n.x, n.y, n2.x, n2.y);
+        grad.addColorStop(0, `rgba(79, 70, 229, ${alpha})`);
+        grad.addColorStop(0.5, `rgba(0, 212, 255, ${alpha * 1.5})`);
+        grad.addColorStop(1, `rgba(79, 70, 229, ${alpha})`);
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 0.8;
+        ctx.moveTo(n.x, n.y);
+        ctx.lineTo(n2.x, n2.y);
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawNetwork);
+}
+drawNetwork();
+
+// === SCROLL REVEAL ===
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// === COUNTER ANIMATION ===
+function animateCounter(el, target, suffix = '') {
+  let start = 0;
+  const duration = 2000;
+  const startTime = performance.now();
+  function update(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target + suffix;
+  }
+  requestAnimationFrame(update);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      animateCounter(el, target);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.count-up').forEach(el => counterObserver.observe(el));
+
+// === MAGNETIC BUTTONS ===
+document.querySelectorAll('.magnetic').forEach(el => {
+  el.addEventListener('mousemove', (e) => {
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    el.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+  });
+  el.addEventListener('mouseleave', () => {
+    el.style.transform = '';
+  });
+});
+
+// === NAV SCROLL ===
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.style.background = 'rgba(11,16,32,0.97)';
+    navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+  } else {
+    navbar.style.background = 'linear-gradient(to bottom, rgba(11,16,32,0.95), transparent)';
+    navbar.style.boxShadow = 'none';
+  }
+});
+
+// === FORM SUBMIT ===
+function handleSubmit() {
+  const btn = document.querySelector('.btn-submit');
+  btn.textContent = 'Message Sent! ✓';
+  btn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
+  setTimeout(() => {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+  }, 3000);
+}
+
+// === PARALLAX HERO ===
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const heroContent = document.querySelector('.hero-content');
+  if (heroContent && y < window.innerHeight) {
+    heroContent.style.transform = `translateY(${y * 0.15}px)`;
+    heroContent.style.opacity = 1 - (y / 600);
+  }
+});
+</script>
+</body>
+</html>
